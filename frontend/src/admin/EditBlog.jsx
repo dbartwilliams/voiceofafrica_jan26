@@ -10,7 +10,7 @@ import { toast } from "react-hot-toast";
 import CaptionQuill from "../util/CaptionQuill";
 import BodyQuill from "../util/BodyQuill";
 import ImageUpload from "../components/ImageUpload";
-// import "react-quill/dist/quill.snow.css";
+
 
 const EditBlog = () => {
   const location = useLocation();
@@ -25,26 +25,30 @@ const EditBlog = () => {
   const { mutateAsync: updateBlogMutate } = useUpdateBlog();
 
   // Blog state
-  const [title, setTitle] = useState(blog?.title || "");
-  const [caption, setCaption] = useState(blog?.caption || "");
-  const [body, setBody] = useState(blog?.body || "");
-  const [status, setStatus] = useState(blog?.status || "draft");
-  const [publishNr, setPublishNr] = useState(blog?.publishNr || "");
+  const [title, setTitle] = useState("");
+  const [caption, setCaption] = useState("");
+  const [body, setBody] = useState("");
+  const [status, setStatus] = useState("draft");
+  const [publishNr, setPublishNr] = useState("");
   const [isUpdating, setIsUpdating] = useState(false);
-
-  
   
   const [selectedFile, setSelectedFile] = useState(null);
   const handleFileSelect = (file) => {
     setSelectedFile(file); // store in state
   };
 
-
   useEffect(() => {
-    if (blog?.categories?.length) {
-      setCategoryId(blog.categories[0]._id);
+    if (blog) {
+      setTitle(blog.title || "");
+      setCaption(blog.caption || "");
+      setBody(blog.body || "");  // This fixes the Quill editor!
+      setStatus(blog.status || "draft");
+      setPublishNr(blog.publishNr || "");
+      if (blog.categories?.length) {
+        setCategoryId(blog.categories[0]._id);
+      }
     }
-  }, [blog]);
+  }, [blog]);  // Runs whenever blog changes
 
 
   // Update blog
